@@ -27,6 +27,9 @@ const P={
  editor:{k:'edit',tech:['TypeScript','Vite','Firebase'],status:'personal'},
  wahat:{k:'users',tech:['Android','Social app'],status:'past'}
 };
+// In-app screenshots, per project id. Empty or missing means no section is rendered.
+// Format: shots:{ergent:['assets/shots/ergent/1.png','assets/shots/ergent/2.png']},
+const SHOTS={};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
 const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
@@ -36,7 +39,7 @@ const T={
   hero_eyebrow:'Android developer · Egypt',
   hero_title:'I build Android apps and games with <em>Kotlin</em>.',
   hero_lead:'Offline-first apps, small games and tools. Most of them share one setup: Kotlin Multiplatform with Compose, in English and Arabic.',
-  nav_about:'About',view:'View',back:'All projects',d_about:'About this project',d_tech:'Built with',d_plat:'Platform',d_status:'Status',view_app:'View App',soon:'Coming soon',soon_note:'There is no public page for this project yet.',plat:{android:'Android',windows:'Windows',web:'Web'},hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
+  nav_about:'About',view:'View',back:'All projects',d_about:'About this project',d_tech:'Built with',d_plat:'Platform',d_status:'Status',d_shots:'Screenshots',view_app:'View App',soon:'Coming soon',soon_note:'There is no public page for this project yet.',plat:{android:'Android',windows:'Windows',web:'Web'},hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
   h_featured:'The game',h_apps:'Apps and games',sub_apps:'Each project shows where it stands today.',
   h_more:'Tools and experiments',sub_more:'Smaller or earlier work, including things that are still prototypes.',
   h_about:'About',about_p:'I am an Android engineer working in Kotlin and Java, and I also write backend code in PHP and SQL. I like apps that work without a connection, respect privacy and stay small. Newer projects use Kotlin Multiplatform so the same code can run beyond Android.',
@@ -67,7 +70,7 @@ const T={
   hero_eyebrow:'مهندس برمجة وتطوير تطبيقات أندرويد · مصر',
   hero_title:'بعمل تطبيقات وألعاب أندرويد بـ<em>Kotlin</em>.',
   hero_lead:'تطبيقات بتشتغل من غير إنترنت، وألعاب صغيرة وأدوات. أغلبها على نفس الأساس: Kotlin Multiplatform مع Compose، بالعربي والإنجليزي.',
-  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',view_app:'View App',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
+  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',d_shots:'صور من التطبيق',view_app:'View App',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
   h_featured:'اللعبة',h_apps:'التطبيقات والألعاب',sub_apps:'كل مشروع مكتوب عليه وضعه الحالي.',
   h_more:'أدوات وتجارب',sub_more:'شغل أصغر أو أقدم، وفيه حاجات لسه نسخ تجريبية.',
   h_about:'عني',about_p:'مهندس أندرويد بشتغل بـ Kotlin وJava، وبكتب كمان باك إند بـ PHP وSQL. بحب التطبيقات اللي بتشتغل من غير اتصال، وتحترم الخصوصية، وحجمها صغير. المشاريع الأحدث بـ Kotlin Multiplatform عشان نفس الكود يشتغل خارج أندرويد كمان.',
@@ -115,6 +118,8 @@ function detail(id){
  const plat=(PLAT[id]||[]).map(k=>`<li>${L.plat[k]}</li>`).join('');
  const act=LINKS[id]?`<a class="btn primary" href="${LINKS[id]}" target="_blank" rel="noopener">${L.view_app}</a>`:`<button class="btn disabled" type="button" disabled aria-disabled="true">${L.soon}</button><p class="note">${L.soon_note}</p>`;
  const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
+ const shots=SHOTS[id]||[];
+ const shotsHTML=shots.length?`<section class="shots"><h2>${L.d_shots}</h2><div class="strip">${shots.map((s,i)=>`<a class="shot" href="${s}"><img src="${s}" alt="${it[0]} ${i+1}" loading="lazy"></a>`).join('')}</div></section>`:'';
  document.getElementById('detail').innerHTML=`<article class="dpage">
   <a class="back" href="#apps"><span class="ar-flip">←</span> ${L.back}</a>
   <img class="banner" src="assets/banners/${id}.png" width="1024" height="500" alt="${it[0]}">
@@ -122,10 +127,28 @@ function detail(id){
   <div class="dgrid"><div><h2>${L.d_about}</h2><p class="dtext">${it[1]}</p>${pts}</div>
   <aside><h2>${L.d_tech}</h2><ul class="chips">${p.tech.map(techChip).join('')}</ul>
   <h2>${L.d_plat}</h2><ul class="chips">${plat}</ul>
-  <div class="dact">${act}</div></aside></div></article>`;
+  <div class="dact">${act}</div></aside></div>${shotsHTML}</article>`;
  document.title=it[0]+' | '+(cur==='ar'?'كريم عبدالله':'Karim Abdallah');
  return true;
 }
+function openLightbox(src,alt){
+ const box=document.createElement('div');
+ box.className='lb';
+ box.setAttribute('role','dialog');
+ box.setAttribute('aria-modal','true');
+ box.innerHTML=`<img src="${src}" alt="${alt}">`;
+ const close=()=>{box.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape')close()};
+ box.addEventListener('click',close);
+ document.addEventListener('keydown',onKey);
+ document.body.appendChild(box);
+}
+document.getElementById('detail').addEventListener('click',e=>{
+ const a=e.target.closest('a.shot');
+ if(!a) return;
+ e.preventDefault();
+ openLightbox(a.getAttribute('href'),(a.querySelector('img')||{}).alt||'');
+});
 function route(scroll){
  const m=location.hash.match(/^#\/p\/([a-z0-9]+)$/);
  const home=document.getElementById('home'),det=document.getElementById('detail');
