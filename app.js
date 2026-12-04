@@ -14,7 +14,7 @@ const ICONS={
  users:G('<circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-7 5-11 12-11s12 4 12 11M30 30c6-1 13 2 13 9"/>')
 };
 const P={
- warzone:{k:'warzone',tech:['Kotlin Multiplatform','Compose','Cloudflare Workers','Firebase'],status:'wip'},
+ warzone:{k:'warzone',img:'assets/icons/warzone.jpg',tech:['Kotlin Multiplatform','Compose','Cloudflare Workers','Firebase'],status:'wip'},
  nova:{k:'nova',tech:['Kotlin Multiplatform','Compose'],status:'test'},
  ttt:{k:'xo',tech:['Kotlin Multiplatform','Compose','TCP / UDP'],status:'test'},
  maze:{k:'maze',tech:['Kotlin Multiplatform','Compose'],status:'test'},
@@ -22,14 +22,14 @@ const P={
  hadith:{k:'hadith',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'wip'},
  install:{k:'install',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'wip'},
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
- ergent:{k:'car',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
+ ergent:{k:'car',img:'assets/icons/ergent.jpg',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
  room:{k:'chat',tech:['Kotlin Multiplatform','Gemini / Groq / Cerebras APIs'],status:'personal'},
  editor:{k:'edit',tech:['TypeScript','Vite','Firebase'],status:'personal'},
  wahat:{k:'users',tech:['Android','Social app'],status:'past'}
 };
 // In-app screenshots, per project id. Empty or missing means no section is rendered.
 // Format: shots:{ergent:['assets/shots/ergent/1.png','assets/shots/ergent/2.png']},
-const SHOTS={ergent:['assets/shots/ergent/1.jpg','assets/shots/ergent/2.jpg','assets/shots/ergent/3.jpg']};
+const SHOTS={warzone:['assets/shots/warzone/1.jpg','assets/shots/warzone/2.jpg','assets/shots/warzone/3.jpg'],ergent:['assets/shots/ergent/chat.jpg','assets/shots/ergent/mission.jpg','assets/shots/ergent/profile.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
 const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
@@ -122,7 +122,7 @@ function detail(id){
  const shotsHTML=shots.length?`<section class="shots"><h2>${L.d_shots}</h2><div class="strip">${shots.map((s,i)=>`<a class="shot" href="${s}"><img src="${s}" alt="${it[0]} ${i+1}" loading="lazy"></a>`).join('')}</div></section>`:'';
  document.getElementById('detail').innerHTML=`<article class="dpage">
   <a class="back" href="#apps"><span class="ar-flip">←</span> ${L.back}</a>
-  <img class="banner" src="assets/banners/${id}.png" width="1024" height="500" alt="${it[0]}">
+  <img class="banner" src="assets/banners/${id}.${id==='warzone'?'jpg':'png'}" width="${id==='warzone'?1600:1024}" height="${id==='warzone'?720:500}" alt="${it[0]}">
   <div class="dhead"><div class="${p.img?'ico':'ico pad'}">${ico}</div><div><h1>${it[0]}</h1><span class="badge ${p.status}">${L.lbl[p.status]}</span></div></div>
   <div class="dgrid"><div><h2>${L.d_about}</h2><p class="dtext">${it[1]}</p>${pts}</div>
   <aside><h2>${L.d_tech}</h2><ul class="chips">${p.tech.map(techChip).join('')}</ul>
@@ -162,7 +162,7 @@ function render(lang){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!==undefined)e.innerHTML=v});
  const f=L.featured;
- document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/warzone">${L.view}</a></div><div class="art" aria-hidden="true">${ICONS.warzone.replace(/stroke-width="2.6"/,'stroke-width="1.6"')}</div></article>`;
+ document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/warzone">${L.view}</a></div><div class="art" aria-hidden="true"><img src="${P.warzone.img}" alt=""></div></article>`;
  document.getElementById('apps-grid').innerHTML=L.order_apps.map(i=>card(i,L)).join('');
  document.getElementById('more-grid').innerHTML=L.order_more.map(i=>card(i,L)).join('');
  document.getElementById('stack').innerHTML=L.stack.map(techChip).join('');
