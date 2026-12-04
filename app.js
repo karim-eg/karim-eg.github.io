@@ -33,13 +33,14 @@ const P={
  editor:{k:'edit',tech:['TypeScript','Vite','Firebase'],status:'personal'},
  wahat:{k:'users',tech:['Android','Social app'],status:'past'}
 };
+const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 const T={
  en:{
   brand:'Karim Abdallah',nav_featured:'Game',nav_apps:'Apps',nav_more:'More',nav_contact:'Contact',
   hero_eyebrow:'Android developer · Egypt',
   hero_title:'I build Android apps and games with <em>Kotlin</em>.',
   hero_lead:'Offline-first apps, small games and tools. Most of them share one setup: Kotlin Multiplatform with Compose, in English and Arabic.',
-  hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
+  view:'View',close:'Close',d_status:'Status',d_tech:'Built with',d_note:'No public page yet. Details are on this site for now.',d_play:'Open on Google Play',hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
   h_featured:'The game',h_apps:'Apps and games',sub_apps:'Each project shows where it stands today.',
   h_more:'Tools and experiments',sub_more:'Smaller or earlier work, including things that are still prototypes.',
   h_about:'About',about_p:'I am an Android engineer working in Kotlin and Java, and I also write backend code in PHP and SQL. I like apps that work without a connection, respect privacy and stay small. Newer projects use Kotlin Multiplatform so the same code can run beyond Android.',
@@ -73,7 +74,7 @@ const T={
   hero_eyebrow:'مهندس برمجة وتطوير تطبيقات أندرويد · مصر',
   hero_title:'بعمل تطبيقات وألعاب أندرويد بـ<em>Kotlin</em>.',
   hero_lead:'تطبيقات بتشتغل من غير إنترنت، وألعاب صغيرة وأدوات. أغلبها على نفس الأساس: Kotlin Multiplatform مع Compose، بالعربي والإنجليزي.',
-  hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
+  view:'عرض',close:'إغلاق',d_status:'الحالة',d_tech:'التقنيات',d_note:'مفيش صفحة عامة لسه. التفاصيل هنا على الموقع حاليًا.',d_play:'افتح على Google Play',hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
   h_featured:'اللعبة',h_apps:'التطبيقات والألعاب',sub_apps:'كل مشروع مكتوب عليه وضعه الحالي.',
   h_more:'أدوات وتجارب',sub_more:'شغل أصغر أو أقدم، وفيه حاجات لسه نسخ تجريبية.',
   h_about:'عني',about_p:'مهندس أندرويد بشتغل بـ Kotlin وJava، وبكتب كمان باك إند بـ PHP وSQL. بحب التطبيقات اللي بتشتغل من غير اتصال، وتحترم الخصوصية، وحجمها صغير. المشاريع الأحدث بـ Kotlin Multiplatform عشان نفس الكود يشتغل خارج أندرويد كمان.',
@@ -102,13 +103,17 @@ const T={
 };
 T.ar.order_apps=T.en.order_apps;T.ar.order_more=T.en.order_more;T.ar.stack=T.en.stack;
 
+function viewBtn(id,L){
+ if(LINKS[id]) return `<a class="btn view" href="${LINKS[id]}" target="_blank" rel="noopener">${L.view}<span class="ar-flip" aria-hidden="true">&nbsp;↗</span></a>`;
+ return `<button class="btn view" type="button" data-view="${id}">${L.view}</button>`;
+}
 function card(id,L){
  const p=P[id],it=L.items[id];
  const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
  const cls=p.img?'ico':'ico pad';
  const st=p.status;
  return `<article class="card"><div class="top"><div class="${cls}">${ico}</div><div><h3>${it[0]}</h3></div></div>
- <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul></article>`;
+ <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul>${viewBtn(id,L)}</article>`;
 }
 function render(lang){
  const L=T[lang];
@@ -116,7 +121,7 @@ function render(lang){
  document.title=lang==='ar'?'كريم عبدالله | مطوّر أندرويد':'Karim Abdallah | Android developer';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!==undefined)e.innerHTML=v});
  const f=L.featured;
- document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="art" aria-hidden="true">${ICONS.warzone.replace(/stroke-width="2.6"/,'stroke-width="1.6"')}</div></article>`;
+ document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul>${viewBtn('warzone',L)}</div><div class="art" aria-hidden="true">${ICONS.warzone.replace(/stroke-width="2.6"/,'stroke-width="1.6"')}</div></article>`;
  document.getElementById('apps-grid').innerHTML=L.order_apps.map(i=>card(i,L)).join('');
  document.getElementById('more-grid').innerHTML=L.order_more.map(i=>card(i,L)).join('');
  document.getElementById('stack').innerHTML=L.stack.map(s=>`<li>${s}</li>`).join('');
@@ -124,9 +129,28 @@ function render(lang){
  document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';
  try{localStorage.setItem('lang',lang)}catch(e){}
 }
+function itemOf(id,L){return id==='warzone'?[L.featured.name,L.featured.desc]:L.items[id]}
+function openView(id){
+ const L=T[cur],p=P[id],it=itemOf(id,L);
+ const d=document.getElementById('dlg');
+ const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
+ const pts=id==='warzone'?`<ul class="points">${L.featured.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+ d.innerHTML=`<div class="dlg-in"><button class="x" type="button" aria-label="${L.close}" data-close>×</button>
+ <div class="top"><div class="${p.img?'ico':'ico pad'}">${ico}</div><h3>${it[0]}</h3></div>
+ <p class="dstat"><b>${L.d_status}:</b> <span class="badge ${p.status}">${L.lbl[p.status]}</span></p>
+ <p>${it[1]}</p>${pts}<p class="dstat"><b>${L.d_tech}:</b></p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <p class="note">${L.d_note}</p><button class="btn primary" type="button" data-close>${L.close}</button></div>`;
+ d.dataset.id=id;
+ if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-view]');if(v){openView(v.dataset.view);return}
+ const d=document.getElementById('dlg');
+ if(e.target.closest('[data-close]')||e.target===d){d.close?d.close():d.removeAttribute('open')}
+});
 const q=new URLSearchParams(location.search).get('lang');
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 let cur=q||saved||((navigator.language||'').startsWith('ar')?'ar':'en');
 render(cur);
-document.getElementById('lang').addEventListener('click',()=>{cur=cur==='ar'?'en':'ar';render(cur)});
+document.getElementById('lang').addEventListener('click',()=>{cur=cur==='ar'?'en':'ar';render(cur);const d=document.getElementById('dlg');if(d.open)openView(d.dataset.id)});
 })();
