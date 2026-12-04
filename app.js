@@ -20,7 +20,7 @@ const P={
  maze:{k:'maze',tech:['Kotlin Multiplatform','Compose'],status:'test'},
  hist:{k:'book',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'test'},
  hadith:{k:'hadith',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'wip'},
- install:{k:'install',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'wip'},
+ install:{k:'install',img:'assets/icons/install.jpg',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'wip'},
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
  ergent:{k:'car',img:'assets/icons/ergent.jpg',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
  room:{k:'chat',tech:['Kotlin Multiplatform','Gemini / Groq / Cerebras APIs'],status:'personal'},
@@ -29,6 +29,7 @@ const P={
 };
 // In-app screenshots, per project id. Empty or missing means no section is rendered.
 // Format: shots:{ergent:['assets/shots/ergent/1.png','assets/shots/ergent/2.png']},
+const BEXT={warzone:'jpg',install:'jpg'};
 const SHOTS={warzone:['assets/shots/warzone/menu.jpg','assets/shots/warzone/reactor.jpg','assets/shots/warzone/aztecraft.jpg','assets/shots/warzone/dustblock.jpg'],ergent:['assets/shots/ergent/chat.jpg','assets/shots/ergent/mission.jpg','assets/shots/ergent/profile.jpg','assets/shots/ergent/sos.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
@@ -124,7 +125,7 @@ function detail(id){
  const shotsHTML=shots.length?`<section class="shots"><h2>${L.d_shots}</h2><div class="strip">${shots.map((s,i)=>`<a class="shot" href="${s}"><img src="${s}" alt="${it[0]} ${i+1}" loading="lazy"></a>`).join('')}</div></section>`:'';
  document.getElementById('detail').innerHTML=`<article class="dpage">
   <a class="back" href="#apps"><span class="ar-flip">←</span> ${L.back}</a>
-  <img class="banner" src="assets/banners/${id}.${id==='warzone'?'jpg':'png'}" width="1024" height="500" alt="${it[0]}">
+  <img class="banner" src="assets/banners/${id}.${BEXT[id]||'png'}" width="1024" height="500" alt="${it[0]}">
   <div class="dhead"><div class="${p.img?'ico':'ico pad'}">${ico}</div><div><h1>${it[0]}</h1><span class="badge ${p.status}">${L.lbl[p.status]}</span></div></div>
   <div class="dgrid"><div><h2>${L.d_about}</h2><p class="dtext">${it[1]}</p>${pts}</div>
   <aside><h2>${L.d_tech}</h2><ul class="chips">${p.tech.map(techChip).join('')}</ul>
