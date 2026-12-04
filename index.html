@@ -12,6 +12,7 @@
 <header class="nav">
   <a class="brand" href="#top"><span class="dot"></span><span data-t="brand"></span></a>
   <nav>
+    <a href="#about" data-t="nav_about"></a>
     <a href="#featured" data-t="nav_featured"></a>
     <a href="#apps" data-t="nav_apps"></a>
     <a href="#more" data-t="nav_more"></a>
@@ -21,6 +22,7 @@
 </header>
 
 <main id="top">
+  <div id="home">
   <section class="hero">
     <p class="eyebrow" data-t="hero_eyebrow"></p>
     <h1 data-t="hero_title"></h1>
@@ -34,6 +36,13 @@
       <li><b>Kotlin</b><span data-t="fact_stack"></span></li>
       <li><b>AR / EN</b><span data-t="fact_lang"></span></li>
     </ul>
+  </section>
+
+
+  <section id="about" class="section about">
+    <h2 data-t="h_about"></h2>
+    <p data-t="about_p"></p>
+    <ul class="chips big" id="stack"></ul>
   </section>
 
   <section id="featured" class="section">
@@ -53,11 +62,6 @@
     <div id="more-grid" class="grid"></div>
   </section>
 
-  <section class="section about">
-    <h2 data-t="h_about"></h2>
-    <p data-t="about_p"></p>
-    <ul class="chips big" id="stack"></ul>
-  </section>
 
   <section id="contact" class="section contact">
     <h2 data-t="h_contact"></h2>
@@ -67,6 +71,8 @@
       <a class="btn" href="https://github.com/karim-eg" target="_blank" rel="noopener">github.com/karim-eg</a>
     </div>
   </section>
+  </div>
+  <div id="detail" hidden></div>
 </main>
 <footer class="foot"><span data-t="foot"></span></footer>
 <script src="app.js"></script>
