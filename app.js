@@ -49,6 +49,7 @@ const T={
   featured:{name:'Blocks Warzone',tag:'3D game',desc:'A voxel first-person shooter in the Minecraft style. Play Bomb Defusal or Deathmatch against bots, or with friends over LAN or online.',
    points:['Six built-in maps, plus custom maps made in the map editor','Host-authoritative LAN and online multiplayer through a Cloudflare relay','Store, season pass, missions and a daily login streak','Android and Windows builds from one Kotlin Multiplatform codebase','Status: in development. Not on the store yet.']},
   items:{
+   warzone:['Blocks Warzone','A voxel first-person shooter in the Minecraft style. Play Bomb Defusal or Deathmatch against bots, or with friends over LAN or online.'],
    nova:['Nova Blocks','A calm block puzzle on an 8x8 board. Drag three pieces at a time, clear rows and columns, build combos. No timer. Sounds are generated on the device.'],
    ttt:['Tic-Tac-Toe','Play the computer at three levels (Hard is a perfect minimax player) or a friend on the same Wi-Fi. The second phone finds the host automatically.'],
    maze:['Glow Maze','A neon slide-maze arcade game. Swipe and slide until you hit a wall, collect every coin, avoid spikes and guards. 10 levels, each one proven solvable by a test.'],
@@ -61,7 +62,7 @@ const T={
    editor:['Blocks Map Editor','The editor behind the game maps: 2D and 3D views, spawns and bomb sites, and publishing maps to the game without a new release. Also edits the in-game store and earning limits.'],
    wahat:['واحة البرمجة','An earlier social app for programmers: posts, reactions and comments. It was on Google Play and is no longer developed.']
   },
-  order_apps:['ergent','salah','hist','hadith','install','nova','ttt','maze'],
+  order_apps:['warzone','ergent','salah','hist','hadith','install','nova','ttt','maze'],
   order_more:['room','editor','wahat'],
   stack:['Kotlin','Kotlin Multiplatform','Jetpack Compose','Compose Multiplatform','Java','PHP','SQL','TypeScript','Firebase','Cloudflare Workers','Gradle','GitHub Actions']
  },
@@ -80,6 +81,7 @@ const T={
   featured:{name:'Blocks Warzone',tag:'لعبة ثلاثية الأبعاد',desc:'لعبة تصويب من منظور الشخص الأول بعالم مكعبات على طريقة ماينكرافت. العب نزع القنبلة أو Deathmatch ضد بوتات، أو مع أصحابك على نفس الشبكة أو أونلاين.',
    points:['ست خرائط جاهزة، وخرائط مخصصة من محرر الخرائط','لعب جماعي على الشبكة المحلية وأونلاين عن طريق Cloudflare relay، والمضيف هو المتحكم في اللعبة','متجر وباص موسمي ومهام ومكافأة دخول يومية','نسخة أندرويد وويندوز من كود Kotlin Multiplatform واحد','الوضع: تحت التطوير. لسه مش على المتجر.']},
   items:{
+   warzone:['Blocks Warzone','لعبة تصويب من منظور الشخص الأول بعالم مكعبات على طريقة ماينكرافت. العب نزع القنبلة أو Deathmatch ضد بوتات، أو مع أصحابك على نفس الشبكة أو أونلاين.'],
    nova:['Nova Blocks','لعبة ألغاز مكعبات هادية على لوح 8x8. اسحب ثلاث قطع كل مرة، امسح صفوف وأعمدة، وكوّن كومبو. من غير مؤقت. الأصوات متولدة على الجهاز.'],
    ttt:['إكس أو · Tic-Tac-Toe','العب ضد الكمبيوتر بثلاث مستويات (الصعب لا يُهزم) أو ضد صاحبك على نفس الواي فاي. الموبايل التاني بيلاقي المضيف لوحده.'],
    maze:['Glow Maze','لعبة متاهة نيون بالانزلاق. اسحب والشخصية بتنزلق لحد أول حيطة، اجمع كل العملات وتفادى الأشواك والحراس. ١٠ مراحل، وكل مرحلة اتأكدنا باختبار إنها ممكن تتحل.'],
@@ -112,7 +114,7 @@ function techChip(n){
  return `<li class="tc">${ico}<span>${n}</span></li>`;
 }
 function detail(id){
- const L=T[cur],p=P[id],it=id==='warzone'?[L.featured.name,L.featured.desc]:L.items[id];
+ const L=T[cur],p=P[id],it=L.items[id];
  if(!p||!it) return false;
  const pts=id==='warzone'?`<ul class="points">${L.featured.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
  const plat=(PLAT[id]||[]).map(k=>`<li>${L.plat[k]}</li>`).join('');
@@ -161,12 +163,10 @@ function render(lang){
  const L=T[lang];
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!==undefined)e.innerHTML=v});
- const f=L.featured;
- document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/warzone">${L.view}</a></div><div class="art" aria-hidden="true"><img src="${P.warzone.img}" alt=""></div></article>`;
  document.getElementById('apps-grid').innerHTML=L.order_apps.map(i=>card(i,L)).join('');
  document.getElementById('more-grid').innerHTML=L.order_more.map(i=>card(i,L)).join('');
  document.getElementById('stack').innerHTML=L.stack.map(techChip).join('');
- document.getElementById('n-projects').textContent=1+L.order_apps.length+L.order_more.length;
+ document.getElementById('n-projects').textContent=L.order_apps.length+L.order_more.length;
  document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';
  try{localStorage.setItem('lang',lang)}catch(e){}
  route(false);
