@@ -122,7 +122,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 20px}
 .strip::-webkit-scrollbar-track{background:transparent}
 .strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
 .strip:hover::-webkit-scrollbar-thumb{background:#33413a}
-.shot{flex:0 0 auto;width:210px;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface);scroll-snap-align:start;transition:.2s}
+.shot{flex:0 0 auto;width:250px;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface);scroll-snap-align:start;transition:.2s}
 .shot img{display:block;width:100%;height:auto}
 .shot:hover{border-color:var(--accent);transform:translateY(-2px)}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(6,8,7,.94);display:grid;place-items:center;padding:24px;cursor:zoom-out;backdrop-filter:blur(4px)}

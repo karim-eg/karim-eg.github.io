@@ -29,7 +29,7 @@ const P={
 };
 // In-app screenshots, per project id. Empty or missing means no section is rendered.
 // Format: shots:{ergent:['assets/shots/ergent/1.png','assets/shots/ergent/2.png']},
-const SHOTS={};
+const SHOTS={ergent:['assets/shots/ergent/1.jpg','assets/shots/ergent/2.jpg','assets/shots/ergent/3.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
 const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
