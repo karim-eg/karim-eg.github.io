@@ -64,7 +64,7 @@ const T={
    editor:['Blocks Map Editor','The editor behind the game maps: 2D and 3D views, spawns and bomb sites, and publishing maps to the game without a new release. Also edits the in-game store and earning limits.'],
    wahat:['واحة البرمجة','An earlier social app for programmers: posts, reactions and comments. It was on Google Play and is no longer developed.']
   },
-  order_apps:['nova','ttt','maze','hist','hadith','install','salah','ergent'],
+  order_apps:['ergent','salah','hist','hadith','install','nova','ttt','maze'],
   order_more:['room','rafiq','tilawa','web','editor','wahat'],
   stack:['Kotlin','Kotlin Multiplatform','Jetpack Compose','Compose Multiplatform','Java','PHP','SQL','TypeScript','Firebase','Cloudflare Workers','Gradle','GitHub Actions']
  },
