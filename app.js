@@ -10,9 +10,6 @@ const ICONS={
  install:G('<path d="M24 6v22M14 20l10 10 10-10M8 34v6h32v-6"/>'),
  chat:G('<path d="M7 10h26a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19l-8 7v-7H7a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" transform="translate(2 -1)"/><circle cx="17" cy="20" r="1.8" fill="#3ddc97"/><circle cx="25" cy="20" r="1.8" fill="#3ddc97"/><circle cx="33" cy="20" r="1.8" fill="#3ddc97"/>'),
  car:G('<path d="M8 28l4-11a3 3 0 0 1 3-2h18a3 3 0 0 1 3 2l4 11v8H8zM8 28h32"/><circle cx="15" cy="31" r="1.6" fill="#3ddc97"/><circle cx="33" cy="31" r="1.6" fill="#3ddc97"/>'),
- eye:G('<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="5"/>'),
- mic:G('<rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8"/>'),
- web:G('<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-8 9-8 27 0 36M24 6c8 9 8 27 0 36"/>'),
  edit:G('<path d="M6 42l5-1 27-27-4-4L7 37zM30 10l4 4"/>'),
  users:G('<circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c0-7 5-11 12-11s12 4 12 11M30 30c6-1 13 2 13 9"/>')
 };
@@ -27,19 +24,19 @@ const P={
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
  ergent:{k:'car',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
  room:{k:'chat',tech:['Kotlin Multiplatform','Gemini / Groq / Cerebras APIs'],status:'personal'},
- rafiq:{k:'eye',tech:['Kotlin','CameraX','ML Kit','Tesseract','OpenCV'],status:'wip'},
- tilawa:{k:'mic',tech:['Kotlin Multiplatform','Compose'],status:'wip'},
- web:{k:'web',tech:['Kotlin Multiplatform','Compose for Web (wasm)'],status:'wip'},
  editor:{k:'edit',tech:['TypeScript','Vite','Firebase'],status:'personal'},
  wahat:{k:'users',tech:['Android','Social app'],status:'past'}
 };
+const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
+const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
+const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
 const T={
  en:{
   brand:'Karim Abdallah',nav_featured:'Game',nav_apps:'Apps',nav_more:'More',nav_contact:'Contact',
   hero_eyebrow:'Android developer · Egypt',
   hero_title:'I build Android apps and games with <em>Kotlin</em>.',
   hero_lead:'Offline-first apps, small games and tools. Most of them share one setup: Kotlin Multiplatform with Compose, in English and Arabic.',
-  hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
+  nav_about:'About',view:'View',back:'All projects',d_about:'About this project',d_tech:'Built with',d_plat:'Platform',d_status:'Status',view_app:'View App',soon:'Coming soon',soon_note:'There is no public page for this project yet.',plat:{android:'Android',windows:'Windows',web:'Web'},hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
   h_featured:'The game',h_apps:'Apps and games',sub_apps:'Each project shows where it stands today.',
   h_more:'Tools and experiments',sub_more:'Smaller or earlier work, including things that are still prototypes.',
   h_about:'About',about_p:'I am an Android engineer working in Kotlin and Java, and I also write backend code in PHP and SQL. I like apps that work without a connection, respect privacy and stay small. Newer projects use Kotlin Multiplatform so the same code can run beyond Android.',
@@ -58,14 +55,11 @@ const T={
    salah:['Salah Tracker','Prayer times worked out offline with the Egyptian General Authority method, a daily prayer log with streaks, an adhan from a file you choose, and a Fajr alarm. Arabic first.'],
    ergent:['Ergent','An app for drivers and riders: garage and maintenance tracking, community roadside SOS where nearby volunteers accept a request, an AI assistant and a feed. SOS shares only a coarse location publicly.'],
    room:['Agent Room','A group chat where AI agents talk to each other and to you. No backend: the app calls the models directly with your own free-tier keys, stored encrypted on the phone.'],
-   rafiq:['رفيق · Rafiq','An Arabic voice app for blind users. Point the camera and it reads Egyptian pound notes, reads printed text aloud, or describes what is ahead. Runs on the device.'],
-   tilawa:['Tilawa (working name)','A Mushaf with a Read button: you recite, the app marks words that may be wrong. A prototype. Results are hints, not a ruling.'],
-   web:['Mulakhas Web','A web version of the two Mulakhas apps, with the same data and look, built with Compose for the web.'],
    editor:['Blocks Map Editor','The editor behind the game maps: 2D and 3D views, spawns and bomb sites, and publishing maps to the game without a new release. Also edits the in-game store and earning limits.'],
    wahat:['واحة البرمجة','An earlier social app for programmers: posts, reactions and comments. It was on Google Play and is no longer developed.']
   },
   order_apps:['nova','ttt','maze','hist','hadith','install','salah','ergent'],
-  order_more:['room','rafiq','tilawa','web','editor','wahat'],
+  order_more:['room','editor','wahat'],
   stack:['Kotlin','Kotlin Multiplatform','Jetpack Compose','Compose Multiplatform','Java','PHP','SQL','TypeScript','Firebase','Cloudflare Workers','Gradle','GitHub Actions']
  },
  ar:{
@@ -73,7 +67,7 @@ const T={
   hero_eyebrow:'مهندس برمجة وتطوير تطبيقات أندرويد · مصر',
   hero_title:'بعمل تطبيقات وألعاب أندرويد بـ<em>Kotlin</em>.',
   hero_lead:'تطبيقات بتشتغل من غير إنترنت، وألعاب صغيرة وأدوات. أغلبها على نفس الأساس: Kotlin Multiplatform مع Compose، بالعربي والإنجليزي.',
-  hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
+  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',view_app:'View App',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
   h_featured:'اللعبة',h_apps:'التطبيقات والألعاب',sub_apps:'كل مشروع مكتوب عليه وضعه الحالي.',
   h_more:'أدوات وتجارب',sub_more:'شغل أصغر أو أقدم، وفيه حاجات لسه نسخ تجريبية.',
   h_about:'عني',about_p:'مهندس أندرويد بشتغل بـ Kotlin وJava، وبكتب كمان باك إند بـ PHP وSQL. بحب التطبيقات اللي بتشتغل من غير اتصال، وتحترم الخصوصية، وحجمها صغير. المشاريع الأحدث بـ Kotlin Multiplatform عشان نفس الكود يشتغل خارج أندرويد كمان.',
@@ -92,9 +86,6 @@ const T={
    salah:['متتبع الصلوات','مواقيت صلاة بتتحسب بدون إنترنت بطريقة الهيئة المصرية العامة للمساحة، وسجل يومي للصلوات مع الإحصائيات، وأذان من ملف تختاره، ومنبه للفجر. بالعربي أولًا.'],
    ergent:['Ergent','تطبيق للسائقين والركاب: متابعة الجراج والصيانة، وSOS على الطريق يقبله متطوعين قريبين، ومساعد ذكي وفيد مجتمع. الـSOS بيعرض مكانًا تقريبيًا بس للعامة.'],
    room:['Agent Room','جروب شات بيتكلم فيه وكلاء ذكاء اصطناعي مع بعض ومعاك. من غير سيرفر: التطبيق بيكلم النماذج مباشرة بمفاتيحك المجانية المخزنة مشفرة على الموبايل.'],
-   rafiq:['رفيق','تطبيق صوتي بالعربي لمساعدة المكفوفين. وجّه الكاميرا فيقرأ فئة الجنيه المصري، أو يقرأ الورق بصوت عالي، أو يوصف اللي قدامك. بيشتغل على الجهاز.'],
-   tilawa:['تلاوة (اسم مؤقت)','مصحف بزر «اقرأ»: تتلو والتطبيق يعلّم الكلمات اللي ممكن تكون غلط. نسخة تجريبية. النتائج إرشادية مش حكم.'],
-   web:['الملخص ويب','نسخة ويب من تطبيقي الملخص، بنفس البيانات والشكل، مبنية بـ Compose للويب.'],
    editor:['Blocks Map Editor','المحرر اللي بتتعمل بيه خرائط اللعبة: عرض ثنائي وثلاثي الأبعاد، نقاط الظهور ومواقع القنبلة، ونشر الخرائط للعبة بدون إصدار جديد. وبيعدّل كمان متجر اللعبة وحدود الكسب.'],
    wahat:['واحة البرمجة','تطبيق اجتماعي قديم للمبرمجين: منشورات وتفاعلات وتعليقات. كان على Google Play وحاليًا متوقف.']
   }
@@ -108,25 +99,60 @@ function card(id,L){
  const cls=p.img?'ico':'ico pad';
  const st=p.status;
  return `<article class="card"><div class="top"><div class="${cls}">${ico}</div><div><h3>${it[0]}</h3></div></div>
- <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul></article>`;
+ <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/${id}">${L.view}</a></article>`;
+}
+function techChip(n){
+ const t=TECHICO[n];
+ if(!t) return `<li>${n}</li>`;
+ const u=`assets/tech/${t[0]}.svg`;
+ const ico=t[1]?`<span class="ti" aria-hidden="true" style="--u:url(${u});--c:${t[1]}"></span>`:`<img class="ti-img" src="${u}" alt="" onerror="this.remove()">`;
+ return `<li class="tc">${ico}<span>${n}</span></li>`;
+}
+function detail(id){
+ const L=T[cur],p=P[id],it=id==='warzone'?[L.featured.name,L.featured.desc]:L.items[id];
+ if(!p||!it) return false;
+ const pts=id==='warzone'?`<ul class="points">${L.featured.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+ const plat=(PLAT[id]||[]).map(k=>`<li>${L.plat[k]}</li>`).join('');
+ const act=LINKS[id]?`<a class="btn primary" href="${LINKS[id]}" target="_blank" rel="noopener">${L.view_app}</a>`:`<button class="btn disabled" type="button" disabled aria-disabled="true">${L.soon}</button><p class="note">${L.soon_note}</p>`;
+ const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
+ document.getElementById('detail').innerHTML=`<article class="dpage">
+  <a class="back" href="#apps"><span class="ar-flip">←</span> ${L.back}</a>
+  <img class="banner" src="assets/banners/${id}.png" width="1024" height="500" alt="${it[0]}">
+  <div class="dhead"><div class="${p.img?'ico':'ico pad'}">${ico}</div><div><h1>${it[0]}</h1><span class="badge ${p.status}">${L.lbl[p.status]}</span></div></div>
+  <div class="dgrid"><div><h2>${L.d_about}</h2><p class="dtext">${it[1]}</p>${pts}</div>
+  <aside><h2>${L.d_tech}</h2><ul class="chips">${p.tech.map(techChip).join('')}</ul>
+  <h2>${L.d_plat}</h2><ul class="chips">${plat}</ul>
+  <div class="dact">${act}</div></aside></div></article>`;
+ document.title=it[0]+' | '+(cur==='ar'?'كريم عبدالله':'Karim Abdallah');
+ return true;
+}
+function route(scroll){
+ const m=location.hash.match(/^#\/p\/([a-z0-9]+)$/);
+ const home=document.getElementById('home'),det=document.getElementById('detail');
+ if(m&&detail(m[1])){home.hidden=true;det.hidden=false;window.scrollTo(0,0);return}
+ det.hidden=true;home.hidden=false;
+ document.title=cur==='ar'?'كريم عبدالله | مطوّر أندرويد':'Karim Abdallah | Android developer';
+ if(scroll){const id=location.hash.slice(1);const el=id&&!id.startsWith('/')&&document.getElementById(id);if(el)el.scrollIntoView()}
 }
 function render(lang){
  const L=T[lang];
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.title=lang==='ar'?'كريم عبدالله | مطوّر أندرويد':'Karim Abdallah | Android developer';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(v!==undefined)e.innerHTML=v});
  const f=L.featured;
- document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="art" aria-hidden="true">${ICONS.warzone.replace(/stroke-width="2.6"/,'stroke-width="1.6"')}</div></article>`;
+ document.getElementById('featured-list').innerHTML=`<article class="feature"><div><span class="badge wip">${L.lbl.wip}</span><h3>${f.name}</h3><p>${f.desc}</p><ul class="points">${f.points.map(x=>`<li>${x}</li>`).join('')}</ul><ul class="chips">${P.warzone.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/warzone">${L.view}</a></div><div class="art" aria-hidden="true">${ICONS.warzone.replace(/stroke-width="2.6"/,'stroke-width="1.6"')}</div></article>`;
  document.getElementById('apps-grid').innerHTML=L.order_apps.map(i=>card(i,L)).join('');
  document.getElementById('more-grid').innerHTML=L.order_more.map(i=>card(i,L)).join('');
- document.getElementById('stack').innerHTML=L.stack.map(s=>`<li>${s}</li>`).join('');
+ document.getElementById('stack').innerHTML=L.stack.map(techChip).join('');
  document.getElementById('n-projects').textContent=1+L.order_apps.length+L.order_more.length;
  document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';
  try{localStorage.setItem('lang',lang)}catch(e){}
+ route(false);
 }
 const q=new URLSearchParams(location.search).get('lang');
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 let cur=q||saved||((navigator.language||'').startsWith('ar')?'ar':'en');
 render(cur);
 document.getElementById('lang').addEventListener('click',()=>{cur=cur==='ar'?'en':'ar';render(cur)});
+window.addEventListener('hashchange',()=>route(true));
+route(true);
 })();
