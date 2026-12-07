@@ -20,7 +20,7 @@ const P={
  maze:{k:'maze',tech:['Kotlin Multiplatform','Compose'],status:'test'},
  hist:{k:'book',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'test'},
  hadith:{k:'hadith',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'wip'},
- install:{k:'install',img:'assets/icons/install.jpg',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'wip'},
+ install:{k:'install',img:'assets/icons/install.jpg',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'live'},
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
  ergent:{k:'car',img:'assets/icons/ergent.jpg',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
  room:{k:'chat',tech:['Kotlin Multiplatform','Gemini / Groq / Cerebras APIs'],status:'personal'},
@@ -32,6 +32,9 @@ const P={
 const BEXT={warzone:'jpg',install:'jpg'};
 const SHOTS={install:['assets/shots/install/home.jpg','assets/shots/install/aab.jpg','assets/shots/install/apk.jpg','assets/shots/install/settings.jpg'],warzone:['assets/shots/warzone/menu.jpg','assets/shots/warzone/reactor.jpg','assets/shots/warzone/aztecraft.jpg','assets/shots/warzone/dustblock.jpg'],ergent:['assets/shots/ergent/chat.jpg','assets/shots/ergent/mission.jpg','assets/shots/ergent/profile.jpg','assets/shots/ergent/sos.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
+// Projects whose page is on Google Play: shown as a 'Get it on Google Play' button.
+const PLAY={install:'https://play.google.com/store/apps/details?id=com.karim_eg.apkInstaller'};
+const PLAYICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.2 2.4 14.6 12 3.2 21.6z"/><path d="M16.3 10.5 19.9 12l-3.6 1.5-2.4-1.5z"/></svg>';
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
 const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
 const T={
@@ -40,7 +43,7 @@ const T={
   hero_eyebrow:'Android developer · Egypt',
   hero_title:'I build Android apps and games with <em>Kotlin</em>.',
   hero_lead:'Offline-first apps, small games and tools. Most of them share one setup: Kotlin Multiplatform with Compose, in English and Arabic.',
-  nav_about:'About',view:'View',back:'All projects',d_about:'About this project',d_tech:'Built with',d_plat:'Platform',d_status:'Status',d_shots:'Screenshots',view_app:'View App',soon:'Coming soon',soon_note:'There is no public page for this project yet.',plat:{android:'Android',windows:'Windows',web:'Web'},hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
+  nav_about:'About',view:'View',back:'All projects',d_about:'About this project',d_tech:'Built with',d_plat:'Platform',d_status:'Status',d_shots:'Screenshots',view_app:'View App',get_play:'Get it on Google Play',soon:'Coming soon',soon_note:'There is no public page for this project yet.',plat:{android:'Android',windows:'Windows',web:'Web'},hero_cta1:'See the projects',fact_projects:'projects listed',fact_stack:'main language',fact_lang:'apps in both languages',
   h_featured:'The game',h_apps:'Apps and games',sub_apps:'Each project shows where it stands today.',
   h_more:'Tools and experiments',sub_more:'Smaller or earlier work, including things that are still prototypes.',
   h_about:'About',about_p:'I am an Android engineer working in Kotlin and Java, and I also write backend code in PHP and SQL. I like apps that work without a connection, respect privacy and stay small. Newer projects use Kotlin Multiplatform so the same code can run beyond Android.',
@@ -72,7 +75,7 @@ const T={
   hero_eyebrow:'مهندس برمجة وتطوير تطبيقات أندرويد · مصر',
   hero_title:'بعمل تطبيقات وألعاب أندرويد بـ<em>Kotlin</em>.',
   hero_lead:'تطبيقات بتشتغل من غير إنترنت، وألعاب صغيرة وأدوات. أغلبها على نفس الأساس: Kotlin Multiplatform مع Compose، بالعربي والإنجليزي.',
-  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',d_shots:'صور من التطبيق',view_app:'View App',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
+  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',d_shots:'صور من التطبيق',view_app:'View App',get_play:'احصل عليه من Google Play',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
   h_featured:'اللعبة',h_apps:'التطبيقات والألعاب',sub_apps:'كل مشروع مكتوب عليه وضعه الحالي.',
   h_more:'أدوات وتجارب',sub_more:'شغل أصغر أو أقدم، وفيه حاجات لسه نسخ تجريبية.',
   h_about:'عني',about_p:'مهندس أندرويد بشتغل بـ Kotlin وJava، وبكتب كمان باك إند بـ PHP وSQL. بحب التطبيقات اللي بتشتغل من غير اتصال، وتحترم الخصوصية، وحجمها صغير. المشاريع الأحدث بـ Kotlin Multiplatform عشان نفس الكود يشتغل خارج أندرويد كمان.',
@@ -104,8 +107,9 @@ function card(id,L){
  const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
  const cls=p.img?'ico':'ico pad';
  const st=p.status;
+ const play=PLAY[id]?`<a class="btn view play" href="${PLAY[id]}" target="_blank" rel="noopener">${PLAYICO}<span>${L.get_play}</span></a>`:'';
  return `<article class="card"><div class="top"><div class="${cls}">${ico}</div><div><h3>${it[0]}</h3></div></div>
- <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn view" href="#/p/${id}">${L.view}</a></article>`;
+ <span class="badge ${st}">${L.lbl[st]}</span><p>${it[1]}</p><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul><div class="cardacts"><a class="btn view" href="#/p/${id}">${L.view}</a>${play}</div></article>`;
 }
 function techChip(n){
  const t=TECHICO[n];
@@ -119,7 +123,7 @@ function detail(id){
  if(!p||!it) return false;
  const pts=id==='warzone'?`<ul class="points">${L.featured.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
  const plat=(PLAT[id]||[]).map(k=>`<li>${L.plat[k]}</li>`).join('');
- const act=LINKS[id]?`<a class="btn primary" href="${LINKS[id]}" target="_blank" rel="noopener">${L.view_app}</a>`:`<button class="btn disabled" type="button" disabled aria-disabled="true">${L.soon}</button><p class="note">${L.soon_note}</p>`;
+ const act=PLAY[id]?`<a class="btn primary play" href="${PLAY[id]}" target="_blank" rel="noopener">${PLAYICO}<span>${L.get_play}</span></a>`:LINKS[id]?`<a class="btn primary" href="${LINKS[id]}" target="_blank" rel="noopener">${L.view_app}</a>`:`<button class="btn disabled" type="button" disabled aria-disabled="true">${L.soon}</button><p class="note">${L.soon_note}</p>`;
  const ico=p.img?`<img src="${p.img}" alt="">`:ICONS[p.k];
  const shots=SHOTS[id]||[];
  const shotsHTML=shots.length?`<section class="shots"><h2>${L.d_shots}</h2><div class="strip">${shots.map((s,i)=>`<a class="shot" href="${s}"><img src="${s}" alt="${it[0]} ${i+1}" loading="lazy"></a>`).join('')}</div></section>`:'';

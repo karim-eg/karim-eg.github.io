@@ -73,6 +73,10 @@ main{max-width:var(--max);margin:0 auto;padding:0 20px}
 
 .btn.view{margin-top:6px;width:max-content;color:var(--accent);border-color:#1f5b40;padding:9px 20px;font-size:15px}
 .btn.view:hover{background:var(--accent-d)}
+.cardacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.cardacts .btn{margin-top:0}
+.btn.play{gap:9px}
+.btn.play svg{flex:none}
 [dir=rtl] .ar-flip{display:inline-block;transform:scaleX(-1)}
 .chips li.tc{display:inline-flex;align-items:center;gap:8px}
 .ti{width:1.15em;height:1.15em;flex:none;background:var(--c);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
