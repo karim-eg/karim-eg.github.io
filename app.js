@@ -19,7 +19,7 @@ const P={
  ttt:{k:'xo',tech:['Kotlin Multiplatform','Compose','TCP / UDP'],status:'test'},
  maze:{k:'maze',tech:['Kotlin Multiplatform','Compose'],status:'test'},
  hist:{k:'book',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'test'},
- hadith:{k:'hadith',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'wip'},
+ hadith:{k:'hadith',img:'assets/icons/hadith.jpg',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'live'},
  install:{k:'install',img:'assets/icons/install.jpg',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'live'},
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
  ergent:{k:'car',img:'assets/icons/ergent.jpg',tech:['Kotlin','Jetpack Compose','Firebase','Google Maps'],status:'live'},
@@ -33,7 +33,7 @@ const BEXT={warzone:'jpg',install:'jpg'};
 const SHOTS={install:['assets/shots/install/home.jpg','assets/shots/install/aab.jpg','assets/shots/install/apk.jpg','assets/shots/install/settings.jpg'],warzone:['assets/shots/warzone/menu.jpg','assets/shots/warzone/reactor.jpg','assets/shots/warzone/aztecraft.jpg','assets/shots/warzone/dustblock.jpg'],ergent:['assets/shots/ergent/chat.jpg','assets/shots/ergent/mission.jpg','assets/shots/ergent/profile.jpg','assets/shots/ergent/sos.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 // Projects whose page is on Google Play: shown as a 'Get it on Google Play' button.
-const PLAY={install:'https://play.google.com/store/apps/details?id=com.karim_eg.apkInstaller'};
+const PLAY={hadith:'https://play.google.com/store/apps/details?id=com.karim_eg.hadith_archive',install:'https://play.google.com/store/apps/details?id=com.karim_eg.apkInstaller'};
 const PLAYICO='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.2 2.4 14.6 12 3.2 21.6z"/><path d="M16.3 10.5 19.9 12l-3.6 1.5-2.4-1.5z"/></svg>';
 const PLAT={warzone:['android','windows'],ergent:['android'],salah:['android'],hist:['android'],hadith:['android'],install:['android'],nova:['android'],ttt:['android'],maze:['android'],room:['android'],editor:['web'],wahat:['android']};
 const TECHICO={'Compose':['jetpackcompose','#4285F4'],'Kotlin':['kotlin','#7F52FF'],'Kotlin Multiplatform':['kotlin','#7F52FF'],'Jetpack Compose':['jetpackcompose','#4285F4'],'Compose Multiplatform':['jetpackcompose','#4285F4'],'Java':['java',null],'PHP':['php','#777BB4'],'SQL':['sql','#e8eeea'],'TypeScript':['typescript','#3178C6'],'Firebase':['firebase','#FFCA28'],'Cloudflare Workers':['cloudflareworkers','#F38020'],'Gradle':['gradle','#e8eeea'],'GitHub Actions':['githubactions','#2088FF']};
