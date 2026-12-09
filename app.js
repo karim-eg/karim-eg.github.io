@@ -51,7 +51,7 @@ const T={
   foot:'© 2026 Karim Abdallah · Built by hand, no trackers.',
   lbl:{live:'On Google Play',test:'Preparing for release',wip:'In development',personal:'Personal tool',past:'Earlier work'},
   featured:{name:'Blocks Warzone',tag:'3D game',desc:'A voxel first-person shooter in the Minecraft style. Play Bomb Defusal or Deathmatch against bots, or with friends over LAN or online.',
-   points:['Six built-in maps, plus custom maps made in the map editor','Host-authoritative LAN and online multiplayer through a Cloudflare relay','Store, season pass, missions and a daily login streak','Android and Windows builds from one Kotlin Multiplatform codebase','Status: in development. Not on the store yet.']},
+   points:['Six built-in maps, plus custom maps made in the map editor','Host-authoritative LAN and online multiplayer through a Cloudflare relay','Store, season pass, missions and a daily login streak','Android and Windows builds from one Kotlin Multiplatform codebase','Status: live on Google Play.']},
   items:{
    warzone:['Blocks Warzone','A voxel first-person shooter in the Minecraft style. Play Bomb Defusal or Deathmatch against bots, or with friends over LAN or online.'],
    nova:['Nova Blocks','A calm block puzzle on an 8x8 board. Drag three pieces at a time, clear rows and columns, build combos. No timer. Sounds are generated on the device.'],
@@ -83,7 +83,7 @@ const T={
   foot:'© 2026 كريم عبدالله · مبني يدويًا وبدون متتبعات.',
   lbl:{live:'على Google Play',test:'بيتجهز للنشر',wip:'تحت التطوير',personal:'أداة شخصية',past:'شغل قديم'},
   featured:{name:'Blocks Warzone',tag:'لعبة ثلاثية الأبعاد',desc:'لعبة تصويب من منظور الشخص الأول بعالم مكعبات على طريقة ماينكرافت. العب نزع القنبلة أو Deathmatch ضد بوتات، أو مع أصحابك على نفس الشبكة أو أونلاين.',
-   points:['ست خرائط جاهزة، وخرائط مخصصة من محرر الخرائط','لعب جماعي على الشبكة المحلية وأونلاين عن طريق Cloudflare relay، والمضيف هو المتحكم في اللعبة','متجر وباص موسمي ومهام ومكافأة دخول يومية','نسخة أندرويد وويندوز من كود Kotlin Multiplatform واحد','الوضع: تحت التطوير. لسه مش على المتجر.']},
+   points:['ست خرائط جاهزة، وخرائط مخصصة من محرر الخرائط','لعب جماعي على الشبكة المحلية وأونلاين عن طريق Cloudflare relay، والمضيف هو المتحكم في اللعبة','متجر وباص موسمي ومهام ومكافأة دخول يومية','نسخة أندرويد وويندوز من كود Kotlin Multiplatform واحد','الوضع: متاحة على Google Play.']},
   items:{
    warzone:['Blocks Warzone','لعبة تصويب من منظور الشخص الأول بعالم مكعبات على طريقة ماينكرافت. العب نزع القنبلة أو Deathmatch ضد بوتات، أو مع أصحابك على نفس الشبكة أو أونلاين.'],
    nova:['Nova Blocks','لعبة ألغاز مكعبات هادية على لوح 8x8. اسحب ثلاث قطع كل مرة، امسح صفوف وأعمدة، وكوّن كومبو. من غير مؤقت. الأصوات متولدة على الجهاز.'],
