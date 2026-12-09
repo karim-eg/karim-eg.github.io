@@ -73,10 +73,13 @@ main{max-width:var(--max);margin:0 auto;padding:0 20px}
 
 .btn.view{margin-top:6px;width:max-content;color:var(--accent);border-color:#1f5b40;padding:9px 20px;font-size:15px}
 .btn.view:hover{background:var(--accent-d)}
-.cardacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.cardacts{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:6px}
 .cardacts .btn{margin-top:0}
-.btn.play{gap:9px}
+.btn.play{gap:9px;background:var(--surface2);color:var(--text);border-color:#33403a}
+.btn.play:hover{background:var(--surface);border-color:var(--accent);color:var(--text)}
 .btn.play svg{flex:none}
+.cardacts .btn.play{padding:9px 14px;font-size:14px;gap:8px;white-space:nowrap}
+.cardacts .btn.view{white-space:nowrap}
 [dir=rtl] .ar-flip{display:inline-block;transform:scaleX(-1)}
 .chips li.tc{display:inline-flex;align-items:center;gap:8px}
 .ti{width:1.15em;height:1.15em;flex:none;background:var(--c);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
