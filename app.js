@@ -75,7 +75,7 @@ const T={
   hero_eyebrow:'مهندس برمجة وتطوير تطبيقات أندرويد · مصر',
   hero_title:'بعمل تطبيقات وألعاب أندرويد بـ<em>Kotlin</em>.',
   hero_lead:'تطبيقات بتشتغل من غير إنترنت، وألعاب صغيرة وأدوات. أغلبها على نفس الأساس: Kotlin Multiplatform مع Compose، بالعربي والإنجليزي.',
-  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',d_shots:'صور من التطبيق',view_app:'View App',get_play:'احصل عليه من Google Play',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
+  nav_about:'عني',view:'عرض',back:'كل المشاريع',d_about:'عن المشروع',d_tech:'التقنيات المستخدمة',d_plat:'المنصة',d_status:'الحالة',d_shots:'صور من التطبيق',view_app:'View App',get_play:'تحميل من Play',soon:'قريبًا',soon_note:'مفيش صفحة عامة للمشروع ده لسه.',plat:{android:'أندرويد',windows:'ويندوز',web:'ويب'},hero_cta1:'شوف المشاريع',fact_projects:'مشروع',fact_stack:'اللغة الأساسية',fact_lang:'تطبيقات باللغتين',
   h_featured:'اللعبة',h_apps:'التطبيقات والألعاب',sub_apps:'كل مشروع مكتوب عليه وضعه الحالي.',
   h_more:'أدوات وتجارب',sub_more:'شغل أصغر أو أقدم، وفيه حاجات لسه نسخ تجريبية.',
   h_about:'عني',about_p:'مهندس أندرويد بشتغل بـ Kotlin وJava، وبكتب كمان باك إند بـ PHP وSQL. بحب التطبيقات اللي بتشتغل من غير اتصال، وتحترم الخصوصية، وحجمها صغير. المشاريع الأحدث بـ Kotlin Multiplatform عشان نفس الكود يشتغل خارج أندرويد كمان.',
