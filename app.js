@@ -18,7 +18,7 @@ const P={
  nova:{k:'nova',tech:['Kotlin Multiplatform','Compose'],status:'test'},
  ttt:{k:'xo',tech:['Kotlin Multiplatform','Compose','TCP / UDP'],status:'test'},
  maze:{k:'maze',tech:['Kotlin Multiplatform','Compose'],status:'test'},
- hist:{k:'book',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'test'},
+ hist:{k:'book',img:'assets/icons/hist.jpg',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'test'},
  hadith:{k:'hadith',img:'assets/icons/hadith.jpg',tech:['Kotlin Multiplatform','SQLite FTS','Compose'],status:'live'},
  install:{k:'install',img:'assets/icons/install.jpg',tech:['Kotlin Multiplatform','Material 3','apksig'],status:'live'},
  salah:{k:'salah',img:'assets/salah.svg',tech:['Kotlin Multiplatform','Compose','AlarmManager'],status:'wip'},
@@ -30,7 +30,8 @@ const P={
 // In-app screenshots, per project id. Empty or missing means no section is rendered.
 // Format: shots:{ergent:['assets/shots/ergent/1.png','assets/shots/ergent/2.png']},
 const BEXT={warzone:'jpg',install:'jpg'};
-const SHOTS={install:['assets/shots/install/home.jpg','assets/shots/install/aab.jpg','assets/shots/install/apk.jpg','assets/shots/install/settings.jpg'],warzone:['assets/shots/warzone/menu.jpg','assets/shots/warzone/reactor.jpg','assets/shots/warzone/aztecraft.jpg','assets/shots/warzone/dustblock.jpg'],ergent:['assets/shots/ergent/chat.jpg','assets/shots/ergent/mission.jpg','assets/shots/ergent/profile.jpg','assets/shots/ergent/sos.jpg']};
+// Screenshots come from each app's Google Play listing.
+const SHOTS={install:['assets/shots/install/1.jpg','assets/shots/install/2.jpg','assets/shots/install/3.jpg','assets/shots/install/4.jpg'],warzone:['assets/shots/warzone/1.jpg','assets/shots/warzone/2.jpg','assets/shots/warzone/3.jpg','assets/shots/warzone/4.jpg','assets/shots/warzone/5.jpg','assets/shots/warzone/6.jpg','assets/shots/warzone/7.jpg'],ergent:['assets/shots/ergent/1.jpg','assets/shots/ergent/2.jpg','assets/shots/ergent/3.jpg','assets/shots/ergent/4.jpg','assets/shots/ergent/5.jpg'],hist:['assets/shots/hist/1.jpg','assets/shots/hist/2.jpg','assets/shots/hist/3.jpg','assets/shots/hist/4.jpg','assets/shots/hist/5.jpg'],hadith:['assets/shots/hadith/1.jpg','assets/shots/hadith/2.jpg','assets/shots/hadith/3.jpg','assets/shots/hadith/4.jpg']};
 const LINKS={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent'};
 // Projects whose page is on Google Play: shown as a 'Get it on Google Play' button.
 const PLAY={ergent:'https://play.google.com/store/apps/details?id=com.karim_eg.ergent',warzone:'https://play.google.com/store/apps/details?id=com.karim_eg.blockswarzone',hadith:'https://play.google.com/store/apps/details?id=com.karim_eg.hadith_archive',install:'https://play.google.com/store/apps/details?id=com.karim_eg.apkInstaller',hist:'https://play.google.com/store/apps/details?id=com.karim_eg.islamic_history'};
