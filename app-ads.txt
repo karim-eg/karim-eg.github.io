@@ -48,7 +48,3 @@ freewheel.tv, 536359-r-523319, RESELLER
 
 # Adagio - Adform
 adform.com, 3354, RESELLER, 9f5210a2f0999e32
-
-# Liftoff Monetize (Vungle)
-vungle.com, 6b31016474d57cdbf81e9e61, DIRECT, c107d686becd2d77
-liftoff.ai, 6b31016474d57cdbf81e9e61, DIRECT, c107d686becd2d77
